@@ -53,7 +53,7 @@ html.pl-lock,html.pl-lock body{overflow:hidden}
 <script id="pl-js">
 (function(){
 var h=document.documentElement,q=location.search,hs=location.hash.replace('#','').replace('_',':');
-var forced=/[?&]intro=1(&|$)/.test(q),st=/[?&]static(&|$|=)/.test(q)||window.__lite,home=(hs===''||hs==='1:26');
+var forced=/[?&]intro=1(&|$)/.test(q),st=/[?&]static(&|$|=)/.test(q)||window.__lite,home=(hs==='1:26'||(hs===''&&location.pathname.replace(/\/+$/,'')===''));
 var rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 var on=home&&(forced||!st);
 window.__pl={on:on,reduce:rm,t0:performance.now(),W:1330.361,H:306.25,V:[836.734, 2.563, 89.2, 300.952]};

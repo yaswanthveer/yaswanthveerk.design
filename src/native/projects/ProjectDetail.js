@@ -1,5 +1,6 @@
 import './projects.css';
 import projects from '../../data/projects.json';
+import { projectSlug, titleFor } from '../../routes.js';
 
 // ONE reusable component: every Projects-screen card opens ProjectDetail with ONLY its own entry from src/data/projects.json.
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -10,7 +11,7 @@ const FOLDER = '<svg class="pd-folder" viewBox="0 0 56 48" aria-hidden="true"><p
 
 export function findProject(name) {
   const n = norm(name); if (!n) return null;
-  return projects.find((p) => p.match.some((m) => norm(m) === n)) || projects.find((p) => norm(p.name) === n) || null;
+  return projects.find((p) => p.match.some((m) => norm(m) === n)) || projects.find((p) => norm(p.name) === n) || projects.find((p) => norm(projectSlug(p)) === n) || null;
 }
 
 // preload the first screen of every project (1x files, a few hundred KB in total) once the Projects page is idle
@@ -72,7 +73,7 @@ export async function openProject(project, fromEl) {
   addEventListener('keydown', st.onKey, true);
   scrim.addEventListener('pointerdown', (e) => { if (!win.contains(e.target)) close(); });
   scrim.querySelector('.pd-x').addEventListener('click', () => close());
-  history.pushState({ pd: p.id }, ''); st.onPop = () => { if (current === st) { st.popped = true; close(); } }; addEventListener('popstate', st.onPop);
+  st.prevTitle = document.title; document.title = titleFor('1:7', p.name); try { history.pushState({ pd: p.id }, '', '/projects/' + projectSlug(p)); } catch (_) { /* sandboxed */ } st.onPop = () => { if (current === st) { st.popped = true; close(); } }; addEventListener('popstate', st.onPop);
   win.focus({ preventScroll: true });
   return true;
 }
@@ -86,12 +87,13 @@ function trap(e, win) {
 
 function closeNow() {
   const st = current; if (!st) return; current = null;
-  removeEventListener('keydown', st.onKey, true); removeEventListener('popstate', st.onPop); st.scrim.remove();
+  removeEventListener('keydown', st.onKey, true); removeEventListener('popstate', st.onPop); st.scrim.remove(); if (st.prevTitle) document.title = st.prevTitle;
 }
 
 export function close() {
   const st = current; if (!st) return false;
   current = null;
+  if (st.prevTitle) document.title = st.prevTitle;
   removeEventListener('keydown', st.onKey, true); removeEventListener('popstate', st.onPop);
   if (!st.popped && history.state && history.state.pd) history.back();          // keep browser history in step when closed from the UI
   const done = () => { st.scrim.remove(); const r = st.restore; r && r.focus && r.isConnected && r.focus({ preventScroll: true }); };

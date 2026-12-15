@@ -4,10 +4,10 @@ import { mountHeadphones } from './player/index.js';
 import { active as plActive, play as plPlay } from './preloader/index.js';
 import { initData, loadTop, getNode, hooks, rebindTree, meta, easing, cullLoops } from './engine.js';
 import { images } from './render.js';
+import { HOME, pathForId, titleFor, parseLocation } from './routes.js';
 
 const app = document.getElementById('app');
 window.__lazy = lazy; window.__lazyIdle = lazyIdle;   // test hooks
-const HOME = '1:26';           // "about me" is the hub every page links back to
 const history = [];
 let current = null;            // { id, el, stage }
 const overlays = [];           // [{ id, root, layer }]
@@ -81,7 +81,8 @@ async function showNow(id, { push = true, transition, url = true } = {}) {
     old.stage.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur, easing: ease }).onfinish = () => { old.destroy && old.destroy(); old.stage.remove(); };
   }
   current = view;
-  if (url && old) { try { window.history.pushState({ site: id }, '', '#' + id.replace(':', '_')); } catch (_) { /* sandboxed */ } }   // the browser Back button walks back through the pages
+  document.title = titleFor(id);
+  if (url && old) { try { window.history.pushState({ site: id }, '', pathForId(id)); } catch (_) { /* sandboxed */ } }   // the browser Back button walks back through the pages
   if (id === '1:26') mountHeadphones(view);
   if (id === '1:7') mountTools(view);
   if (id === '1:7' && !MOBILE) import('./native/projects/ProjectDetail.js').then((mod) => (window.requestIdleCallback || setTimeout)(mod.warm, { timeout: 3000 })).catch(() => {});   // warm the pop-up code and first screens
@@ -146,10 +147,10 @@ hooks.back = () => { if (overlays.length) return closeOverlay(); const prev = hi
 // browser Back / Forward (and manual hash edits)
 function route() {
   const st = window.history.state; if (st && st.pd) return;              // a project pop-up owns this history entry
-  const id = location.hash.slice(1).replace('_', ':') || HOME;
+  const { id } = parseLocation();
   if (current && id !== current.id && meta.pages[id]) { if (overlays.length) closeOverlay(); show(id, { push: false, url: false }); }
 }
-addEventListener('popstate', route); addEventListener('hashchange', route);
+addEventListener('popstate', route); addEventListener('hashchange', route);   // hashchange: someone typed an old #1_7 link
 
 // ---- overlays -------------------------------------------------------------------------------
 hooks.overlay = async (dest, action) => {
@@ -203,11 +204,15 @@ addEventListener('resize', () => { current?.stage._fit(); overlays.forEach(o => 
   let bar = null;
   if (!intro) { bar = document.createElement('div'); bar.id = 'loadbar'; document.body.appendChild(bar); }
   await initData();
-  const start = (location.hash.slice(1).replace('_', ':')) || HOME;
+  const loc = parseLocation();
+  const start = loc.id;
+  try { if (loc.legacy || loc.unknown) window.history.replaceState({ site: start }, '', pathForId(start)); } catch (_) { /* sandboxed */ }   // /#1_7 -> /projects, unknown path -> /
   const shown = show(start, { push: false });                 // the real home page renders underneath while the intro plays
   if (intro) await Promise.all([plPlay(async () => { await shown; return current; }), shown]); else await shown;
   if (bar) { bar.style.opacity = '0'; setTimeout(() => bar.remove(), 400); }
   document.body.dataset.ready = '1';
+  // deep link such as /projects/rebase: show Projects underneath, then open that project's pop-up on top
+  if (loc.project) { try { window.history.replaceState({ site: start }, '', pathForId(start)); } catch (_) { /* sandboxed */ } const { openProject } = await import('./native/projects/ProjectDetail.js'); await openProject(loc.project); }
   // first-visit walkthrough (once per browser; ?tour=1 replays it)
   import('./tour/tour.js').then(async (t) => {
     if (!t.shouldRun()) return;
