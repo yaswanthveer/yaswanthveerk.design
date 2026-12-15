@@ -32,7 +32,7 @@ function render(p) {
         ${p.liveUrl ? `<a class="pd-visit" href="${esc(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Visit site <span aria-hidden="true">↗</span></a>` : ''}
       </header>
       <ul class="pd-strip" role="list" aria-label="${esc(p.name)} screens" tabindex="0">${strip}</ul>
-      <div class="pd-cols">${col('Problem', p.problem ? `<p>${esc(p.problem)}</p>` : '')}${col('What I did', bullets)}${col('Outcome', p.outcome ? `<p>${esc(p.outcome)}</p>` : '')}${col('Built with', p.stack && p.stack.length ? `<div class="pd-chips">${p.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '')}</div>
+      <div class="pd-cols">${col('Problem', p.problem ? `<p>${esc(p.problem)}</p>` : '')}${col('What I did', bullets)}${col('Outcome', p.outcome ? `<p>${esc(p.outcome)}</p>` : '')}${col(esc(p.channelsTitle || 'Channels'), p.channels && p.channels.length ? `<ul class="pd-ch">${p.channels.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(c.name)}</b><span>${esc(c.handle)}</span></a></li>`).join('')}</ul>` : '')}${col('Built with', p.stack && p.stack.length ? `<div class="pd-chips">${p.stack.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : '')}</div>
     </div>
     <footer class="pd-foot"><div class="kv"><span>Kind</span><b>Folder</b><span>Where</span><b>yaswanthveer_projects</b></div><nav aria-label="Social links">${SOCIALS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}</nav></footer>
   </div>`;

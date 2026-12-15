@@ -6,12 +6,12 @@
    "clentr"
   ],
   "oneLiner": "A software engineering studio for founders: mobile apps, web platforms, desktop tools and AI systems.",
-  "role": "Founder",
+  "role": "UI/UX & product designer",
   "type": "Company website",
   "year": "",
   "problem": "Most first products fail before users ever see them.",
   "whatIDid": [
-   "Founded and run Clentr, a design and engineering studio.",
+   "Designed the company website for Clentr, a design and engineering studio.",
    "Services listed on the site: Product Launch, AI & Automation, Dedicated Product Team.",
    "The site presents the studio's own products and client work as a Finder-style folder."
   ],
@@ -121,18 +121,25 @@
    "rebase"
   ],
   "oneLiner": "A 6-minute daily posture coach for desk workers: an iOS app with a guide who talks you through a 4-week plan.",
-  "role": "UI/UX & product designer",
-  "type": "iOS app + landing page",
+  "role": "UI/UX, motion & product designer",
+  "type": "iOS app + landing page + 14 character channels",
   "year": "",
   "problem": "Most stretching apps give you a picture and a timer. Rebase gives you a coach.",
   "whatIDid": [
    "Designed the 1440px landing page in Figma.",
-   "Built the app component library in Figma: 40 icons, buttons, icon buttons, pills, tab bar, option rows, day states and a speech bubble."
+   "Built the app component library in Figma: 40 icons, buttons, icon buttons, pills, tab bar, option rows, day states and a speech bubble.",
+   "Created 14 animated characters for Rebase's PostureFlo Instagram channels, with influencer Sheikh Azad, and wrote and produced every story on them.",
+   "Ran each video from concept to delivery: storyboard, style frames, animation in After Effects, with Higgsfield and Claude for generation.",
+   "Published 42 short-form videos every day (14 channels × 3 videos), connecting the tools with MCPs to keep that pace."
   ],
-  "outcome": "",
+  "outcome": "The channels drew 10–15 brand clients.",
   "stack": [
    "Next.js",
-   "Vercel"
+   "Vercel",
+   "After Effects",
+   "Higgsfield",
+   "Claude",
+   "MCPs"
   ],
   "liveUrl": "https://rebase-landing-sigma.vercel.app/",
   "card": "/projects/rebase/hero",
@@ -173,7 +180,80 @@
     "caption": "Features — design in Figma"
    }
   ],
-  "figmaUrl": ""
+  "figmaUrl": "",
+  "channelsTitle": "The 14 characters",
+  "channels": [
+   {
+    "name": "Chloe",
+    "handle": "@chloe.postureflo",
+    "url": "https://www.instagram.com/chloe.postureflo/"
+   },
+   {
+    "name": "Sam",
+    "handle": "@sam.postureflo",
+    "url": "https://www.instagram.com/sam.postureflo/"
+   },
+   {
+    "name": "Leo",
+    "handle": "@leopostureflow",
+    "url": "https://www.instagram.com/leopostureflow/"
+   },
+   {
+    "name": "Dave",
+    "handle": "@davepostureflo",
+    "url": "https://www.instagram.com/davepostureflo/"
+   },
+   {
+    "name": "Theo Hughes",
+    "handle": "@theohugesposturflo",
+    "url": "https://www.instagram.com/theohugesposturflo/"
+   },
+   {
+    "name": "Megan Doyle",
+    "handle": "@megandoyleposturflo",
+    "url": "https://www.instagram.com/megandoyleposturflo/"
+   },
+   {
+    "name": "Tyler",
+    "handle": "@tylerpostureflo",
+    "url": "https://www.instagram.com/tylerpostureflo/"
+   },
+   {
+    "name": "Jasmine",
+    "handle": "@jasminepostureflo",
+    "url": "https://www.instagram.com/jasminepostureflo/"
+   },
+   {
+    "name": "Ava",
+    "handle": "@avapostureflo",
+    "url": "https://www.instagram.com/avapostureflo/"
+   },
+   {
+    "name": "Harry",
+    "handle": "@harry.postureflow",
+    "url": "https://www.instagram.com/harry.postureflow/"
+   },
+   {
+    "name": "Nina",
+    "handle": "@ninapostureflow",
+    "url": "https://www.instagram.com/ninapostureflow/"
+   },
+   {
+    "name": "Rosie Walsh",
+    "handle": "@rosiewalsh.postureflo",
+    "url": "https://www.instagram.com/rosiewalsh.postureflo/"
+   },
+   {
+    "name": "Marcus Reid",
+    "handle": "@marcusreid.postureflo",
+    "url": "https://www.instagram.com/marcusreid.postureflo/"
+   },
+   {
+    "name": "Hattie Price",
+    "handle": "@hattiepricepostureflo",
+    "url": "https://www.instagram.com/hattiepricepostureflo/"
+   }
+  ]
  },
  {
   "id": "byze",
