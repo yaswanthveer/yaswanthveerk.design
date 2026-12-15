@@ -1,0 +1,20 @@
+/* First-visit walkthrough: a small guide card + a spotlight ring. Sits above the site (z 1000); the page underneath stays clickable. */
+.tr-card { position: fixed; z-index: 1000; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: min(400px, calc(100vw - 24px)); transform: translate(-50%, 14px); opacity: 0;
+  background: #1c1c1e; color: #fff; border: 1px solid #3a3a3c; border-radius: 16px; padding: 16px 16px 14px; font: 400 14px/1.5 Inter, system-ui, sans-serif; box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+  transition: opacity .35s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1); }
+.tr-card.on { opacity: 1; transform: translate(-50%, 0); }
+.tr-card.mid { bottom: auto; top: 50%; transform: translate(-50%, calc(-50% + 14px)); } .tr-card.mid.on { transform: translate(-50%, -50%); }
+.tr-step { font: 600 11px/14px Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8e8e93; margin: 0 0 6px; }
+.tr-card h2 { margin: 0 0 6px; font: 700 18px/1.25 Inter, system-ui, sans-serif; letter-spacing: -.01em; }
+.tr-card p { margin: 0; color: #d1d1d6; } .tr-card p b { color: #fff; font-weight: 600; }
+.tr-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
+.tr-dots { display: flex; gap: 6px; } .tr-dots i { width: 6px; height: 6px; border-radius: 50%; background: #48484a; } .tr-dots i.on { background: #42a5f5; }
+.tr-btns { display: flex; gap: 8px; margin-left: auto; }
+.tr-btn { all: unset; box-sizing: border-box; cursor: pointer; height: 36px; padding: 0 16px; display: inline-flex; align-items: center; border-radius: 999px; font: 600 13px/1 Inter, system-ui, sans-serif; background: #fff; color: #1c1c1e; }
+.tr-btn.ghost { background: transparent; color: #aeaeb2; padding: 0 8px; } .tr-btn:hover { opacity: .88; } .tr-btn:focus-visible { outline: 2px solid #42a5f5; outline-offset: 2px; }
+.tr-ring { position: fixed; z-index: 999; pointer-events: none; border-radius: 10px; border: 2px solid #42a5f5; box-shadow: 0 0 0 9999px rgba(8, 8, 9, .55), 0 0 0 6px rgba(66, 165, 245, .28); opacity: 0; transition: opacity .3s; }
+.tr-ring.on { opacity: 1; animation: tr-pulse 1.6s ease-in-out infinite; }
+@keyframes tr-pulse { 50% { box-shadow: 0 0 0 9999px rgba(8, 8, 9, .55), 0 0 0 12px rgba(66, 165, 245, .1); } }
+@media (prefers-reduced-motion: reduce) { .tr-card, .tr-ring { transition: none; } .tr-ring.on { animation: none; } }
+
+.tr-ring.soft { box-shadow: 0 0 0 5px rgba(66, 165, 245, .25); animation: none; }

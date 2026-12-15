@@ -208,5 +208,12 @@ addEventListener('resize', () => { current?.stage._fit(); overlays.forEach(o => 
   if (intro) await Promise.all([plPlay(async () => { await shown; return current; }), shown]); else await shown;
   if (bar) { bar.style.opacity = '0'; setTimeout(() => bar.remove(), 400); }
   document.body.dataset.ready = '1';
+  // first-visit walkthrough (once per browser; ?tour=1 replays it)
+  import('./tour/tour.js').then(async (t) => {
+    if (!t.shouldRun()) return;
+    await new Promise((r) => setTimeout(r, 900));          // let the home page settle after the intro
+    const { openProject } = await import('./native/projects/ProjectDetail.js');
+    t.startTour({ go: (id) => hooks.navigate(id, { transition: { duration: 0.5 } }), openProject: (n) => openProject(n) });
+  }).catch(() => { /* the tour is optional */ });
   try { localStorage.removeItem('bootAt'); } catch (_) { /* private mode */ }
 })();
